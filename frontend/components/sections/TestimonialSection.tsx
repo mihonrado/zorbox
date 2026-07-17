@@ -2,7 +2,7 @@ const testimonials = [
   {
     quote:
       "Such a cozy and beautiful space. We celebrated our anniversary here and it was perfect from start to finish.",
-    name: "Marlloy Honrado",
+    name: "Marlloyd Honrado",
     role: "Local Resident, Cateel",
   },
   {
