@@ -9,7 +9,7 @@ import TestimonialSection from "@/components/sections/TestimonialSection";
 
 export default function Home() {
   return (
-    <main className="min-h-screen font-sans overflow-x-hidden flex flex-col bg-warm-bg text-espresso">
+    <main className="min-h-[100dvh] font-sans overflow-x-hidden flex flex-col bg-background text-foreground">
       <Navbar />
       <Hero />
       <AboutSection />

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { motion, AnimatePresence } from "motion/react";
 
 type Branch = {
   id: string;
@@ -20,8 +21,7 @@ const branches: Branch[] = [
   {
     id: "cateel",
     label: "Cateel",
-    image:
-      "/images/572486229_1119216087086299_4875388617787170231_n.jpg",
+    image: "/images/572486229_1119216087086299_4875388617787170231_n.jpg",
     name: "Cateel — The Flagship Hearth",
     address: "Purok 5, Poblacion, Cateel, Davao Oriental",
     hours: "Open Daily · 8:00 AM – 10:00 PM",
@@ -37,8 +37,7 @@ const branches: Branch[] = [
   {
     id: "baganga",
     label: "Baganga",
-    image:
-      "/images/500227109_1609442530426252_4674342592852982036_n.jpg",
+    image: "/images/500227109_1609442530426252_4674342592852982036_n.jpg",
     name: "Baganga — The Coastal Lounge",
     address: "National Highway, Baganga, Davao Oriental",
     hours: "Open Daily · 10:00 AM – 11:00 PM",
@@ -46,7 +45,7 @@ const branches: Branch[] = [
       "Scenic Coastal Deck",
       "Live Acoustic Nights",
       "Sunset Cocktail Hour",
-      "Ranked #1 Restaurant in Baganga (Restaurant Guru)",
+      "Ranked #1 Restaurant in Baganga",
     ],
     phone: "0965 657 8320",
     email: "zorboxcafeandrestobar2018@gmail.com",
@@ -59,99 +58,171 @@ export default function BranchSection() {
   const branch = branches[activeTab];
 
   return (
-    <section id="branches" className="bg-warm-bg py-24 px-8 lg:px-20">
-      <div className="max-w-7xl mx-auto">
+    <section id="branches" className="py-32 px-6 md:px-12 bg-background">
+      <div className="max-w-[1400px] mx-auto">
         {/* Header */}
-        <div className="text-center">
-          <p className="font-script text-2xl text-terracotta">Visit Us</p>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-espresso mt-2">
-            Our Branches
+        <motion.div
+          className="flex flex-col items-center mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <h2 className="font-serif text-5xl md:text-7xl tracking-tight text-foreground mb-12">
+            Our <span className="italic font-light text-gold">Locations</span>
           </h2>
-          <p className="text-espresso/60 mt-4 max-w-[50ch] mx-auto">
-            Two unique locations, one unforgettable experience. Choose your
-            Zorbox.
-          </p>
-        </div>
 
-        {/* Tab Switcher */}
-        <div className="flex justify-center gap-3 mt-12">
-          {branches.map((b, index) => (
-            <button
-              key={b.id}
-              onClick={() => setActiveTab(index)}
-              className={
-                index === activeTab
-                  ? "bg-terracotta text-white px-8 py-3 rounded-full font-bold text-sm tracking-wider cursor-pointer"
-                  : "bg-espresso/5 text-espresso/60 px-8 py-3 rounded-full font-bold text-sm tracking-wider hover:bg-espresso/10 transition-colors cursor-pointer"
-              }
-            >
-              {b.label}
-            </button>
-          ))}
-        </div>
+          {/* Elegant Tab Switcher */}
+          <div className="p-1 rounded-full ring-1 ring-foreground/10 bg-foreground/5 flex gap-1">
+            {branches.map((b, index) => (
+              <button
+                key={b.id}
+                onClick={() => setActiveTab(index)}
+                className="relative px-8 py-3 rounded-full font-medium text-sm tracking-wide transition-colors duration-300 cursor-pointer"
+              >
+                {index === activeTab && (
+                  <motion.div
+                    layoutId="branch-tab-pill"
+                    className="absolute inset-0 bg-foreground rounded-full"
+                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                  />
+                )}
+                <span
+                  className={`relative z-10 transition-colors duration-300 ${
+                    index === activeTab
+                      ? "text-background font-bold"
+                      : "text-foreground/60 hover:text-foreground"
+                  }`}
+                >
+                  {b.label}
+                </span>
+              </button>
+            ))}
+          </div>
+        </motion.div>
 
-        {/* Branch Content Card */}
-        <div className="mt-10 bg-card rounded-2xl overflow-hidden shadow-xl shadow-espresso/5">
-          <div className="grid grid-cols-1 lg:grid-cols-12">
-            {/* Image */}
-            <div className="relative h-72 md:h-96 lg:h-auto lg:min-h-[480px] lg:col-span-7">
-              <Image
-                src={branch.image}
-                alt={branch.name}
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 58vw"
-              />
-            </div>
-
-            {/* Info */}
-            <div className="lg:col-span-5 p-8 lg:p-12 flex flex-col justify-center">
-              <h3 className="text-2xl md:text-3xl font-bold text-espresso">
-                {branch.name}
-              </h3>
-
-              <p className="text-espresso/50 text-sm mt-2 flex items-center gap-2">
-                <span className="text-terracotta">●</span>
-                {branch.address}
-              </p>
-
-              <p className="text-espresso/70 text-sm mt-1 font-medium">
-                {branch.hours}
-              </p>
-
-              <ul className="mt-6 space-y-3">
-                {branch.features.map((feature) => (
-                  <li
-                    key={feature}
-                    className="text-espresso/70 text-sm flex items-center gap-3"
-                  >
-                    <span className="text-terracotta">✦</span>
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-8 space-y-1">
-                <p className="text-espresso/50 text-sm">
-                  Call: {branch.phone}
-                </p>
-                <p className="text-espresso/50 text-sm">
-                  Email: {branch.email}
-                </p>
+        {/* Branch Content */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-stretch">
+          {/* Image — Double Bezel */}
+          <motion.div
+            className="lg:col-span-7 p-2 rounded-[2.5rem] ring-1 ring-foreground/10 bg-foreground/5"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="relative w-full h-[400px] md:h-[560px] rounded-[calc(2.5rem-0.5rem)] overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={branch.id}
+                  initial={{ opacity: 0, scale: 1.05 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute inset-0"
+                >
+                  <Image
+                    src={branch.image}
+                    alt={branch.name}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                  />
+                </motion.div>
+              </AnimatePresence>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+              {/* Floating hours badge */}
+              <div className="absolute bottom-6 left-6 flex items-center gap-3 bg-black/40 backdrop-blur-md border border-white/10 rounded-full px-5 py-2.5">
+                <span className="w-2 h-2 bg-gold rounded-full" />
+                <span className="text-white/90 text-sm font-medium">{branch.hours}</span>
               </div>
+            </div>
+          </motion.div>
 
-              <div className="mt-8 flex justify-center w-full">
+          {/* Info Panel */}
+          <motion.div
+            className="lg:col-span-5 flex flex-col justify-center py-4"
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={branch.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                className="flex flex-col"
+              >
+                <h3 className="font-serif text-3xl md:text-4xl text-foreground leading-tight mb-6">
+                  {branch.name}
+                </h3>
+
+                <p className="text-foreground/50 text-sm mb-8 flex items-start gap-3">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    className="mt-0.5 flex-shrink-0 text-gold"
+                  >
+                    <path d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
+                    <path d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 0 1 15 0z" />
+                  </svg>
+                  {branch.address}
+                </p>
+
+                <ul className="flex flex-col gap-4 mb-10">
+                  {branch.features.map((feature) => (
+                    <li
+                      key={feature}
+                      className="flex items-center gap-4 text-foreground/70 text-sm"
+                    >
+                      <span className="w-6 h-[1px] bg-gold flex-shrink-0" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="border-t border-foreground/10 pt-8 flex flex-col gap-2 mb-10">
+                  <p className="text-foreground/40 text-xs">{branch.phone}</p>
+                  <p className="text-foreground/40 text-xs">{branch.email}</p>
+                </div>
+
                 <a
                   href={branch.facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block bg-terracotta text-white px-8 py-3 rounded-lg font-bold text-sm tracking-wider hover:bg-terracotta/90 transition-colors shadow-lg shadow-terracotta/20"
+                  className="group relative inline-flex"
                 >
-                  Contact us on FB
+                  <div className="p-1.5 rounded-full ring-1 ring-foreground/15 bg-foreground/5 transition-all duration-500 active:scale-[0.98]">
+                    <div className="px-8 py-3.5 rounded-[calc(9999px-0.375rem)] bg-foreground text-background shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] flex items-center gap-3">
+                      <span className="font-medium tracking-wide text-sm">
+                        View on Facebook
+                      </span>
+                      <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-[1px]">
+                        <svg
+                          width="12"
+                          height="12"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                        >
+                          <path d="M5 12h14" />
+                          <path d="m12 5 7 7-7 7" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
                 </a>
-              </div>
-            </div>
-          </div>
+              </motion.div>
+            </AnimatePresence>
+          </motion.div>
         </div>
       </div>
     </section>

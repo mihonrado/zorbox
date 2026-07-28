@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import clsx from "clsx";
 
-/* ─── Menu Gallery Images (the full menu page photos) ─── */
 const menuGalleryImages = [
   "/images/food menus/716131638_1293097143031525_7212489198129968351_n.jpg",
   "/images/food menus/716311129_1293097259698180_3262745814877036196_n.jpg",
@@ -11,35 +12,25 @@ const menuGalleryImages = [
   "/images/food menus/717038755_1293097746364798_4862312866820027120_n.jpg",
   "/images/food menus/717140841_1293096769698229_3381658119137416897_n.jpg",
   "/images/food menus/717341093_1293097866364786_525958171234444803_n.jpg",
-  "/images/food menus/717699851_1293097803031459_1816389046830908352_n.jpg",
-  "/images/food menus/717974771_1293096656364907_1840419555150687137_n.jpg",
-  "/images/food menus/717994767_1293096879698218_1012815987545008283_n.jpg",
-  "/images/food menus/718177150_1293097586364814_572491587922589419_n.jpg",
-  "/images/food menus/718308964_1293096459698260_6434124907409765549_n.jpg",
-  "/images/food menus/718390849_1293098106364762_4659123841729289327_n.jpg",
-  "/images/food menus/718744441_1293098036364769_3522135033496392553_n.jpg",
-  "/images/food menus/718816493_1293097373031502_6245831580671193949_n.jpg",
-  "/images/food menus/718936465_1293097206364852_4148422444862254687_n.jpg",
 ];
 
-/* ─── Best Sellers Data ─── */
 const bestSellers = [
   {
     image: "/images/637289897_1206830718324835_1632987216685388776_n.jpg",
-    name: "Hot Latte",
-    desc: "Rich espresso with steamed milk",
+    name: "Artisanal Hot Latte",
+    desc: "Single-origin espresso, micro-foamed milk",
     price: "₱120",
   },
   {
     image: "/images/647427750_1218156257192281_8084055199145910880_n.jpg",
-    name: "Nachos",
-    desc: "Crispy chips loaded with cheese & toppings",
+    name: "Loaded Nachos",
+    desc: "House-made chips, artisan cheese blend",
     price: "₱140",
   },
   {
     image: "/images/616814816_1182657007408873_2024185277419543271_n.jpg",
-    name: "Zorbox Ube Cheese Pizza",
-    desc: "Unique blend of sweet ube and savory cheese",
+    name: "Ube Cheese Pizza",
+    desc: "Signature sweet ube base, savory aged cheese",
     price: "₱269",
   },
 ];
@@ -49,191 +40,170 @@ type TopTab = "bestSellers" | "gallery";
 export default function MenuSection() {
   const [topTab, setTopTab] = useState<TopTab>("bestSellers");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const [visibleGalleryCount, setVisibleGalleryCount] = useState(6);
-
-  const displayedGalleryImages = menuGalleryImages.slice(0, visibleGalleryCount);
-  const hasMoreGalleryImages = visibleGalleryCount < menuGalleryImages.length;
+  const reduceMotion = useReducedMotion();
 
   return (
-    <section id="menu" className="bg-espresso py-24 px-8 lg:px-20">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <p className="font-script text-2xl text-amber text-center">
-          Taste the Difference
-        </p>
-        <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white text-center mt-2">
-          Our Menu
-        </h2>
-        <div className="w-16 h-1 bg-amber rounded-full mx-auto mt-6" />
-
-        {/* Top-Level Tabs: Best Sellers vs Menu Gallery */}
-        <div className="mt-12 flex justify-center gap-3">
-          <button
-            onClick={() => setTopTab("bestSellers")}
-            className={`px-8 py-3 rounded-full font-bold text-sm tracking-wider transition-colors cursor-pointer ${
-              topTab === "bestSellers"
-                ? "bg-amber text-espresso"
-                : "bg-white/10 text-white/60 hover:bg-white/20 hover:text-white"
-            }`}
+    <section id="menu" className="relative py-32 px-6 md:px-12 bg-foreground text-background overflow-hidden">
+      <div className="max-w-[1400px] mx-auto flex flex-col">
+        
+        {/* Header - Editorial Style */}
+        <motion.div 
+          className="flex flex-col items-center mb-16"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ staggerChildren: 0.1 }}
+        >
+          <motion.span 
+            variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
+            className="rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.2em] font-medium border border-white/10 text-white/70 mb-6"
           >
-            Best Sellers
-          </button>
-          <button
-            onClick={() => setTopTab("gallery")}
-            className={`px-8 py-3 rounded-full font-bold text-sm tracking-wider transition-colors cursor-pointer ${
-              topTab === "gallery"
-                ? "bg-amber text-espresso"
-                : "bg-white/10 text-white/60 hover:bg-white/20 hover:text-white"
-            }`}
+            The Collection
+          </motion.span>
+          <motion.h2 
+            variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
+            className="font-serif text-5xl md:text-7xl tracking-tight text-white mb-12"
           >
-            Menu Gallery
-          </button>
-        </div>
+            Curated <span className="italic font-light text-gold">Offerings</span>
+          </motion.h2>
 
-        {/* ─── Tab Content ─── */}
-        {topTab === "bestSellers" ? (
-          /* ─── Best Sellers Grid ─── */
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {bestSellers.map((item) => (
-              <div
-                key={item.name}
-                className="relative aspect-3/4 rounded-xl overflow-hidden group border border-white/10"
+          {/* Fluid Island Tabs */}
+          <motion.div 
+            variants={{ hidden: { opacity: 0, scale: 0.95 }, visible: { opacity: 1, scale: 1 } }}
+            className="p-1 rounded-full ring-1 ring-white/10 bg-white/5 backdrop-blur-md flex gap-1"
+          >
+            {(["bestSellers", "gallery"] as const).map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setTopTab(tab)}
+                className="relative px-8 py-3 rounded-full font-medium text-sm tracking-wide transition-colors z-10"
               >
-                <Image
-                  src={item.image}
-                  alt={item.name}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/30 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <p className="text-white font-bold text-xl">{item.name}</p>
-                  <p className="text-white/70 text-sm mt-2">{item.desc}</p>
-                  <p className="text-amber font-bold text-lg mt-3">
-                    {item.price}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : (
-          /* ─── Menu Gallery ─── */
-          <div className="mt-12">
-            <p className="text-white/50 text-sm text-center mb-8">
-              Tap on any menu page to view it in full size
-            </p>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
-              {displayedGalleryImages.map((src, index) => (
-                <button
-                  key={src}
-                  onClick={() => setLightboxIndex(index)}
-                  className="relative aspect-3/4 rounded-xl overflow-hidden group cursor-pointer border-2 border-white/10 hover:border-amber/50 transition-colors"
-                >
-                  <Image
-                    src={src}
-                    alt={`Menu page ${index + 1}`}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    sizes="(max-width: 768px) 50vw, 33vw"
+                {topTab === tab && (
+                  <motion.div
+                    layoutId="menu-tab-indicator"
+                    className="absolute inset-0 bg-white rounded-full z-[-1]"
+                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
                   />
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors" />
-                  <div className="absolute bottom-2 right-2 bg-black/60 text-white/80 text-xs px-2 py-1 rounded-md font-bold">
-                    {index + 1}/{menuGalleryImages.length}
-                  </div>
-                </button>
-              ))}
-            </div>
+                )}
+                <span className={clsx("relative z-10", topTab === tab ? "text-foreground font-bold" : "text-white/60 hover:text-white transition-colors")}>
+                  {tab === "bestSellers" ? "Signatures" : "Full Menu"}
+                </span>
+              </button>
+            ))}
+          </motion.div>
+        </motion.div>
 
-            {hasMoreGalleryImages ? (
-              <div className="mt-8 flex justify-center">
-                <button
-                  onClick={() => setVisibleGalleryCount(menuGalleryImages.length)}
-                  className="px-8 py-2.5 border border-amber text-amber rounded-full font-bold text-sm tracking-wider hover:bg-amber hover:text-espresso transition-colors cursor-pointer"
-                >
-                  See More
-                </button>
-              </div>
-            ) : menuGalleryImages.length > 6 && (
-              <div className="mt-8 flex justify-center">
-                <button
-                  onClick={() => setVisibleGalleryCount(6)}
-                  className="px-8 py-2.5 border border-white/30 text-white/70 rounded-full font-bold text-sm tracking-wider hover:border-white hover:text-white transition-colors cursor-pointer"
-                >
-                  See Less
-                </button>
-              </div>
+        {/* Content Area */}
+        <div className="relative min-h-[600px] w-full">
+          <AnimatePresence mode="wait">
+            {topTab === "bestSellers" ? (
+              <motion.div
+                key="bestSellers"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                className="grid grid-cols-1 md:grid-cols-3 gap-8"
+              >
+                {bestSellers.map((item, i) => (
+                  <motion.div
+                    key={item.name}
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.7, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                    className="group flex flex-col"
+                  >
+                    {/* Double Bezel Card */}
+                    <div className="p-1.5 rounded-[2rem] ring-1 ring-white/10 bg-white/5 mb-6 overflow-hidden">
+                      <div className="relative aspect-4/5 rounded-[calc(2rem-0.375rem)] overflow-hidden">
+                        <Image
+                          src={item.image}
+                          alt={item.name}
+                          fill
+                          className="object-cover transition-transform duration-[1.5s] group-hover:scale-105"
+                          sizes="(max-width: 768px) 100vw, 33vw"
+                        />
+                      </div>
+                    </div>
+                    <div className="flex justify-between items-start px-2">
+                      <div>
+                        <h3 className="font-serif text-2xl text-white mb-2">{item.name}</h3>
+                        <p className="text-white/50 text-sm font-light">{item.desc}</p>
+                      </div>
+                      <span className="text-gold font-medium tracking-wide">{item.price}</span>
+                    </div>
+                  </motion.div>
+                ))}
+              </motion.div>
+            ) : (
+              <motion.div
+                key="gallery"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6"
+              >
+                {menuGalleryImages.map((src, index) => (
+                  <motion.button
+                    key={src}
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.5, delay: index * 0.05 }}
+                    onClick={() => setLightboxIndex(index)}
+                    className="group p-1 rounded-2xl ring-1 ring-white/10 bg-white/5 hover:bg-white/10 transition-colors"
+                  >
+                    <div className="relative aspect-3/4 rounded-[calc(1rem-4px)] overflow-hidden">
+                      <Image
+                        src={src}
+                        alt={`Menu page ${index + 1}`}
+                        fill
+                        className="object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100"
+                        sizes="(max-width: 768px) 50vw, 33vw"
+                      />
+                    </div>
+                  </motion.button>
+                ))}
+              </motion.div>
             )}
-          </div>
-        )}
+          </AnimatePresence>
+        </div>
       </div>
 
-      {/* ─── Lightbox Modal ─── */}
-      {lightboxIndex !== null && (
-        <div
-          className="fixed inset-0 z-100 bg-black/90 flex items-center justify-center p-4 md:p-8"
-          onClick={() => setLightboxIndex(null)}
-        >
-          {/* Close Button */}
-          <button
+      {/* Lightbox */}
+      <AnimatePresence>
+        {lightboxIndex !== null && (
+          <motion.div
+            initial={{ opacity: 0, backdropFilter: "blur(0px)" }}
+            animate={{ opacity: 1, backdropFilter: "blur(16px)" }}
+            exit={{ opacity: 0, backdropFilter: "blur(0px)" }}
+            className="fixed inset-0 z-[100] bg-foreground/95 flex items-center justify-center p-4"
             onClick={() => setLightboxIndex(null)}
-            className="absolute top-6 right-6 text-white/70 hover:text-white z-110 cursor-pointer"
           >
-            <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-
-          {/* Prev Button */}
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              setLightboxIndex((prev) =>
-                prev !== null && prev > 0 ? prev - 1 : menuGalleryImages.length - 1
-              );
-            }}
-            className="absolute left-4 md:left-8 text-white/60 hover:text-white z-110 cursor-pointer"
-          >
-            <svg className="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-
-          {/* Image */}
-          <div
-            className="relative w-full max-w-2xl aspect-3/4 rounded-xl overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <Image
-              src={menuGalleryImages[lightboxIndex]}
-              alt={`Menu page ${lightboxIndex + 1}`}
-              fill
-              className="object-contain"
-              sizes="90vw"
-            />
-          </div>
-
-          {/* Next Button */}
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              setLightboxIndex((prev) =>
-                prev !== null && prev < menuGalleryImages.length - 1 ? prev + 1 : 0
-              );
-            }}
-            className="absolute right-4 md:right-8 text-white/60 hover:text-white z-110 cursor-pointer"
-          >
-            <svg className="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
-
-          {/* Counter */}
-          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/60 text-sm font-bold tracking-wider">
-            {lightboxIndex + 1} / {menuGalleryImages.length}
-          </div>
-        </div>
-      )}
+            <button className="absolute top-8 right-8 text-white/50 hover:text-white transition-colors">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            </button>
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+              className="relative w-full max-w-2xl aspect-3/4 rounded-2xl overflow-hidden ring-1 ring-white/10"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <Image
+                src={menuGalleryImages[lightboxIndex]}
+                alt={`Menu page ${lightboxIndex + 1}`}
+                fill
+                className="object-contain"
+                sizes="90vw"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
