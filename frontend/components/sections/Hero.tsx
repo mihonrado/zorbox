@@ -36,19 +36,19 @@ export default function Hero() {
         transition={{ duration: 10, ease: "easeOut" }}
       >
         <Image
-          src="/images/516585792_1027387372935838_972184508047401450_n.jpg"
+          src="/images/747526630_1504871058318291_495253399652703529_n.jpg"
           alt="Zorbox ambiance"
           fill
           priority
-          className="object-cover object-[center_65%] opacity-70"
+          className="object-cover object-[center_40%] opacity-70"
           sizes="100vw"
         />
         {/* Deep vignette for text contrast */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20 mix-blend-multiply" />
+        <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/40 to-black/20 mix-blend-multiply" />
       </motion.div>
 
       {/* Content */}
-      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 md:px-12 flex flex-col items-center justify-center pt-24 pb-12 text-center text-warm-bg">
+      <div className="relative z-10 w-full max-w-350 mx-auto px-6 md:px-12 flex flex-col items-center justify-center pt-24 pb-12 text-center text-warm-bg">
         
         <motion.div 
           variants={staggerContainer}
